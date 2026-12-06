@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ECG Live Viewer - Heart BioAmp Candy (Wi-Fi)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+</head>
+<body>
+  <header>
+    <h1>ECG Live Viewer</h1>
+    <p class="subtitle">ESP32-S3 (Wi-Fi) + 3x Upside Down Labs Heart BioAmp Candy (GPIO 4, 5, 6)</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="control-row">
+        <label>ESP32-S3 IP (empty = find automatically)
+          <input type="text" id="esp-host" placeholder="e.g. 192.168.43.57" style="width:160px;" />
+        </label>
+        <button id="esp-connect-btn" type="button">Connect</button>
+        <span id="search-info" class="hint"></span>
+      </div>
+
+      <div class="control-row">
+        <span id="device-status-indicator" class="status stopped">Waiting for ESP32-S3...</span>
+        <span id="device-ip-label"></span>
+      </div>
+
+      <div class="control-row">
+        <label>Label
+          <select id="label-select"></select>
+        </label>
+        <label>Starting ecg_id
+          <input type="number" id="start-id" min="0" step="1" style="width:110px;" />
+        </label>
+        <label id="live-channel-wrap" style="display:none;">Show
+          <select id="live-channel"></select>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <button id="start-btn" disabled>Start Recording</button>
+        <button id="stop-btn" disabled>Stop &amp; Save CSV</button>
+        <span id="rec-info" class="hint"></span>
+      </div>
+
+      <div class="control-row hint" id="format-hint"></div>
+
+      <div class="control-row" id="result-row" style="display:none;">
+        <div id="result-text"></div>
+      </div>
+      <div class="control-row" id="links-row" style="display:none;">
+        <a id="download-link" href="#">Download dataset CSV (PTB-XL format)</a>
+        <a id="raw-link" href="#">Download raw signal CSV</a>
+      </div>
+    </section>
+
+    <section class="panel waveform">
+      <div class="waveform-header">
+        <span>ECG Waveform (3 channels)</span>
+        <span class="hint">sensor volts of each channel are shown on its own monitor</span>
+        <span class="voltage-readout">Heart Rate: <strong id="heart-rate-value">Calculating...</strong></span>
+      </div>
+      <div class="display-controls">
+        <label><input type="checkbox" id="filter-on" checked /> Filter (0.5-40 Hz + notch)</label>
+        <label><input type="checkbox" id="qrs-only" checked /> QRS only (P &amp; T flat)</label>
+        <label>Smoothing
+          <select id="smooth-select">
+            <option value="40">Normal (40 Hz)</option><option value="30">Smooth (30 Hz)</option>
+            <option value="20">Extra smooth (20 Hz)</option>
+          </select>
+        </label>
+        <label>Mains
+          <select id="mains-select"><option value="50">50 Hz</option><option value="60">60 Hz</option></select>
+        </label>
+        <label>Trace
+          <select id="trace-select"><option value="filtered">Filtered</option><option value="raw">Raw (sensor, DC removed)</option></select>
+        </label>
+        <label>Style
+          <select id="style-select"><option value="glow" selected>Glow monitor (blue)</option><option value="paper">ECG paper</option><option value="monitor">Green monitor</option></select>
+        </label>
+        <label>Mode
+          <select id="mode-select"><option value="sweep">Sweep</option><option value="scroll">Scroll</option></select>
+        </label>
+        <label>Gain
+          <select id="gain-select">
+            <option value="auto">Auto</option><option value="5">5 mm/mV</option>
+            <option value="10">10 mm/mV</option><option value="20">20 mm/mV</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="invert-on" /> Invert</label>
+        <button id="pause-btn" type="button">Pause</button>
+      </div>
+      <div id="lead-cards"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

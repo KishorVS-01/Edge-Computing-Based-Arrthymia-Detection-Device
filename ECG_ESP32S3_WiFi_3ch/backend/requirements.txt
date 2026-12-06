@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-SocketIO==5.3.6
+python-socketio==5.11.2
+simple-websocket==1.0.0
+numpy>=1.26
+scipy>=1.11
+tensorflow>=2.16        # provides tf.lite.Interpreter used for the TFLite model
+scikit-learn>=1.5       # needed to load model/label_encoder.joblib
+joblib>=1.3
+requests>=2.31          # Telegram alerts
+python-dotenv>=1.0      # loads backend/.env

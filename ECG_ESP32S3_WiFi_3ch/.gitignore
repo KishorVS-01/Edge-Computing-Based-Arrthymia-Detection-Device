@@ -1,0 +1,22 @@
+# Secrets - never commit
+.env
+secrets.h
+
+# Recorded ECG data (personal health data)
+backend/data/*
+!backend/data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Arduino / IDE / OS
+build/
+*.bin
+*.elf
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
